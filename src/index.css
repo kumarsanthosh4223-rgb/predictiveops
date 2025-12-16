@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-sap-blue: #0A6ED1;
+  --color-sap-darkBlue: #004A8F;
+  --color-sap-gold: #F0AB00;
+
+  --color-glass-border: rgba(255, 255, 255, 0.1);
+  --color-glass-surface: rgba(255, 255, 255, 0.05);
+
+  --font-sans: "Inter", "system-ui", "sans-serif";
+  --font-display: "Outfit", "system-ui", "sans-serif";
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-glow: glow 2s ease-in-out infinite alternate;
+
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes glow {
+    from {
+      box-shadow: 0 0 10px -5px var(--color-sap-blue);
+    }
+
+    to {
+      box-shadow: 0 0 25px 5px var(--color-sap-blue);
+    }
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased font-sans transition-colors duration-500;
+    background-image:
+      radial-gradient(circle at 15% 50%, rgba(10, 110, 209, 0.08), transparent 25%),
+      radial-gradient(circle at 85% 30%, rgba(240, 171, 0, 0.05), transparent 25%);
+    background-attachment: fixed;
+  }
+
+  .dark body {
+    background-image:
+      radial-gradient(circle at 15% 50%, rgba(10, 110, 209, 0.15), transparent 40%),
+      radial-gradient(circle at 85% 30%, rgba(240, 171, 0, 0.08), transparent 30%);
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply backdrop-blur-md bg-white/40 dark:bg-slate-900/40 border border-white/20 dark:border-white/10 shadow-xl;
+  }
+
+  .glass-card {
+    @apply backdrop-blur-lg bg-white/70 dark:bg-slate-900/60 border border-slate-200/50 dark:border-slate-700/50 shadow-sm transition-all duration-300 hover:shadow-md hover:-translate-y-1;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-linear-to-r from-sap-blue to-cyan-500 dark:from-blue-400 dark:to-cyan-300;
+  }
+}
+
+/* Custom Scrollbar override for ultra sleek look */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-200 dark:bg-slate-800 rounded-full hover:bg-sap-blue dark:hover:bg-sap-blue;
+}
